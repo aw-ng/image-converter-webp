@@ -71,6 +71,7 @@ Want to add your personal touch? All of our documentation can be found [here](ht
 == Changelog ==
 
 = 1.7.0 =
+* Feat: Auto enable `page_load` and `upload` conversion for first time users.
 * Fix: Set the default quality to `20` when no value is explicitly set in the plugin options.
 * Fix: Ensure correct saved option settings are passed to `WebPConvert` class.
 * Fix: Only allow image conversions for `image/jpeg` and `image/png` types.
@@ -79,7 +80,6 @@ Want to add your personal touch? All of our documentation can be found [here](ht
 * Fix: Update GPL License version number to `v2`.
 * Chore: Update `badasswp` references to `aw-ng`.
 * Chore: Wrap `composer autoloader` error in WordPress standard notice markup.
-* Feat: Auto enable `page_load` and `upload` conversion for first time users.
 * Chore: Update the Actions workflow to use supported `Ubuntu runner` and `Node.js versions`.
 * Chore: Remove pointless null coalescing on `get_post_meta()` calls.
 * Chore: Move assignment out of `do_action()` arguments.
