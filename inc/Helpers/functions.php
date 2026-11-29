@@ -76,7 +76,7 @@ function icfw_get_webp_path( $path ): string {
 }
 
 /**
- * Activate Options for first time user
+ * Activate Options for first time user.
  *
  * This function correctly sets the `page_load` and `upload` option to `on`
  * when the plugin is installed for the first time.
