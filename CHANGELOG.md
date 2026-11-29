@@ -15,7 +15,7 @@
 * Chore: Move assignment out of `do_action()` arguments.
 * Chore: Remove unused `$webp` variable in `Main.php` and `MetaData.php` files.
 * Chore: Stop hard-coding stylesheet `url` and `version`.
-* Chore: Replace `DOMDocument` handling with `WP_HTML_Tag_Processor`.
+* Refactor: Replace `DOMDocument` handling with `WP_HTML_Tag_Processor`.
 * Fix: `i18n` misuse on plugin settings page.
 * Refactor: Pass attachment ID and source URL to `Converter::convert()` as arguments instead of shared mutable state.
 
