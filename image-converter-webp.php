@@ -3,7 +3,7 @@
  * Plugin Name: Image Converter for WebP
  * Plugin URI:  https://github.com/aw-ng/image-converter-webp
  * Description: Convert your WordPress JPG/PNG images to WebP formats during runtime.
- * Version:     1.6.0
+ * Version:     1.7.0
  * Author:      badasswp
  * Author URI:  https://github.com/badasswp
  * License:     GPL v2 or later
