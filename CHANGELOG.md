@@ -8,6 +8,7 @@
 * Fix: Use `preg_replace` to correctly match and replace image extension with `webp`.
 * Fix: Update `wp-coding-standards/wpcs` package to address security vulnerability issues.
 * Fix: Update GPL License version number to `v2`.
+* Fix: `i18n` misuse on plugin settings page.
 * Chore: Update `badasswp` references to `aw-ng`.
 * Chore: Wrap `composer autoloader` error in WordPress standard notice markup.
 * Chore: Update the Actions workflow to use supported `Ubuntu runner` and `Node.js versions`.
@@ -16,7 +17,6 @@
 * Chore: Remove unused `$webp` variable in `Main.php` and `MetaData.php` files.
 * Chore: Stop hard-coding stylesheet `url` and `version`.
 * Refactor: Replace `DOMDocument` handling with `WP_HTML_Tag_Processor`.
-* Fix: `i18n` misuse on plugin settings page.
 * Refactor: Pass attachment ID and source URL to `Converter::convert()` as arguments instead of shared mutable state.
 
 ## 1.6.0
