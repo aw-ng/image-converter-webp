@@ -42,15 +42,11 @@ class Main extends Service implements Kernel {
 	 * @return void
 	 */
 	public function register_webp_img_creation( $attachment_id ): void {
-		// Get source props.
-		$this->source = [
-			'id'  => (int) $attachment_id,
-			'url' => (string) wp_get_attachment_url( $attachment_id ),
-		];
+		$img_url = (string) wp_get_attachment_url( $attachment_id );
 
 		// Ensure this is allowed.
 		if ( icfw_get_settings( 'upload' ) ) {
-			$webp = $this->converter->convert();
+			$this->converter->convert( (int) $attachment_id, $img_url );
 		}
 	}
 
@@ -78,14 +74,11 @@ class Main extends Service implements Kernel {
 
 		// Convert srcset images.
 		foreach ( ( $metadata['sizes'] ?? [] ) as $img ) {
-			$this->source = [
-				'id'  => (int) $attachment_id,
-				'url' => trailingslashit( $img_url_prefix ) . ( $img['file'] ?? '' ),
-			];
+			$size_url = trailingslashit( $img_url_prefix ) . ( $img['file'] ?? '' );
 
 			// Ensure this is allowed.
 			if ( icfw_get_settings( 'upload' ) ) {
-				$this->converter->convert();
+				$this->converter->convert( (int) $attachment_id, $size_url );
 			}
 		}
 
@@ -114,8 +107,7 @@ class Main extends Service implements Kernel {
 
 		// Ensure image exists before proceeding.
 		if ( $main_image ) {
-			$extension  = '.' . pathinfo( $main_image, PATHINFO_EXTENSION );
-			$webp_image = str_replace( $extension, '.webp', $main_image );
+			$webp_image = icfw_get_webp_path( $main_image );
 
 			if ( file_exists( $webp_image ) ) {
 				unlink( $webp_image );
@@ -142,11 +134,10 @@ class Main extends Service implements Kernel {
 		foreach ( $metadata['sizes'] ?? [] as $img ) {
 			// Get absolute path of metadata image.
 			$img_url_prefix = substr( $main_image, 0, (int) strrpos( $main_image, '/' ) );
-			$metadata_image = trailingslashit( $img_url_prefix ) . ( $img['file'] ?? '' );
+			$metadata_image = trailingslashit( $img_url_prefix ) . $img['file'];
 
 			// Get WebP version of metadata image.
-			$metadata_extension  = '.' . pathinfo( $metadata_image, PATHINFO_EXTENSION );
-			$webp_metadata_image = str_replace( $metadata_extension, '.webp', $metadata_image );
+			$webp_metadata_image = icfw_get_webp_path( $metadata_image );
 
 			if ( file_exists( $webp_metadata_image ) ) {
 				unlink( $webp_metadata_image );
@@ -183,7 +174,7 @@ class Main extends Service implements Kernel {
 	 * @return mixed[]
 	 */
 	public function register_webp_attachment_fields( $fields, $post ): array {
-		$webp_img = get_post_meta( $post->ID, 'icfw_img', true ) ?? '';
+		$webp_img = get_post_meta( $post->ID, 'icfw_img', true );
 
 		$fields['icfw_img'] = [
 			'input' => 'text',
@@ -228,7 +219,7 @@ class Main extends Service implements Kernel {
 		// Get WebP image for thumbnail variation only.
 		foreach ( [ 'thumbnail' ] as $type ) {
 			$url                               = $metadata['sizes'][ $type ]['url'] ?? '';
-			$metadata['sizes'][ $type ]['url'] = icfw_get_equivalent( $url );
+			$metadata['sizes'][ $type ]['url'] = icfw_get_webp_path( $url );
 		}
 
 		return $metadata;

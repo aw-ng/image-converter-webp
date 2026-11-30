@@ -9,7 +9,6 @@ use Badasswp\WPMockTC\WPMockTestCase;
 use ImageConverterWebP\Services\Logger;
 
 /**
- * @covers \ImageConverterWebP\Core\Converter::__construct
  * @covers \ImageConverterWebP\Services\Logger::__construct
  * @covers \ImageConverterWebP\Services\Logger::register
  * @covers \ImageConverterWebP\Services\Logger::add_logs_for_webp_conversions
@@ -58,6 +57,9 @@ class LoggerTest extends WPMockTestCase {
 
 		$webp->shouldReceive( 'get_error_message' )
 			->andReturn( 'Fatal Error: sample.pdf is not an image...' );
+
+		$webp->shouldReceive( 'get_error_code' )
+			->andReturn( 'webp-img-error' );
 
 		$options = [
 			'logs' => true,

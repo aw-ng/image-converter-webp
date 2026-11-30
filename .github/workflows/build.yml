@@ -12,11 +12,11 @@ permissions:
 jobs:
   build:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Checkout to Master Built
         if: github.ref == 'refs/heads/master'
@@ -39,7 +39,6 @@ jobs:
             git rm -rf "$file"
           done < .deployignore
           git rm .deployignore
-          git clean -f composer.lock
 
       - name: Push to Master Built
         run: |
@@ -48,7 +47,7 @@ jobs:
           rm -rf .git
 
       - name: Deploy to Production
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USERNAME }}
