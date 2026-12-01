@@ -546,7 +546,6 @@ class ConverterTest extends TestCase {
 	}
 
 	public function test_get_engines_returns_listed_engines() {
-
 		WP_Mock::expectFilter( 'icfw_converter_engines', self::ENGINES );
 
 		$this->assertSame( self::ENGINES, Converter::get_engines() );
