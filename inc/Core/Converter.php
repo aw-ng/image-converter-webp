@@ -270,7 +270,7 @@ class Converter {
 	 * @return mixed[]
 	 */
 	public static function get_engines(): array {
-		$existing_engines = [
+		$default_engines = [
 			'gd'      => 'GD',
 			'cwebp'   => 'CWebP',
 			'ffmpeg'  => 'FFMPeg',
