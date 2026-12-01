@@ -11,6 +11,7 @@ use Badasswp\WPMockTC\WPMockTestCase;
  * @covers \ImageConverterWebP\Admin\Options::get_form_submit
  * @covers \ImageConverterWebP\Admin\Options::get_form_notice
  * @covers \ImageConverterWebP\Admin\Options::get_form_fields
+ * @covers \ImageConverterWebP\Core\Converter::get_engines
  */
 class OptionsTest extends WPMockTestCase {
 	public function setUp(): void {

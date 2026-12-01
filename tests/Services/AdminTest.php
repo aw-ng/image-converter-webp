@@ -19,6 +19,7 @@ use ImageConverterWebP\Services\Admin;
  * @covers \ImageConverterWebP\Admin\Options::get_form_notice
  * @covers \ImageConverterWebP\Admin\Options::get_form_page
  * @covers \ImageConverterWebP\Admin\Options::get_form_submit
+ * @covers \ImageConverterWebP\Core\Converter::get_engines
  * @covers \ImageConverterWebP\Admin\Options::init
  */
 class AdminTest extends WPMockTestCase {
