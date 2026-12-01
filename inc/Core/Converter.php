@@ -267,7 +267,7 @@ class Converter {
 	 *
 	 * @since 1.8.0
 	 *
-	 * @return array{ slug => label }
+	 * @return mixed[]
 	 */
 	public static function get_engines(): array {
 		$existing_engines = [
