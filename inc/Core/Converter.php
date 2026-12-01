@@ -286,7 +286,7 @@ class Converter {
 		 * @param mixed[] $engines Conversion engines.
 		 * @return mixed[]
 		 */
-		$engines = (array) apply_filters( 'icfw_converter_engines', $existing_engines );
+		$engines = (array) apply_filters( 'icfw_converter_engines', $default_engines );
 
 		$engines = array_filter(
 			$engines,
