@@ -71,8 +71,8 @@ Want to add your personal touch? All of our documentation can be found [here](ht
 == Changelog ==
 
 = 1.8.0 =
-* Refactor: Stop Hard-coding conversion engines.
 * Feat: Add new custom filter `icfw_converter_engines`.
+* Refactor: Stop Hard-coding conversion engines, use `Converter::get_engines` method.
 * Docs: Update README notes.
 
 = 1.7.0 =
