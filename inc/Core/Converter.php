@@ -196,6 +196,7 @@ class Converter {
 	 */
 	protected function get_options(): array {
 		$options = get_option( 'icfw', [] );
+		$engines = array_keys( self::get_engines() );
 
 		/**
 		 * Get Conversion options.
@@ -213,7 +214,7 @@ class Converter {
 		$default = [
 			'quality'     => 20,
 			'max-quality' => 100,
-			'converter'   => 'gd',
+			'converter'   => $engines[0],
 		];
 
 		// Validate the converter option against the allowed engines.
@@ -221,7 +222,7 @@ class Converter {
 			$options['converter'] =
 				in_array(
 					$options['converter'],
-					[ 'gd', 'cwebp', 'ffmpeg', 'imagick', 'gmagick' ],
+					$engines,
 					true
 				)
 				? $options['converter']
@@ -256,5 +257,47 @@ class Converter {
 			fn( $key ) => in_array( $key, array_keys( $default ), true ),
 			ARRAY_FILTER_USE_KEY
 		);
+	}
+
+	/**
+	 * Get Engines.
+	 *
+	 * A list of engines to be selected from
+	 * when converting images to WebP format.
+	 *
+	 * @since 1.8.0
+	 *
+	 * @return array{ slug => label }
+	 */
+	public static function get_engines(): array {
+		$existing_engines = [
+			'gd'      => 'GD',
+			'cwebp'   => 'CWebP',
+			'ffmpeg'  => 'FFMpeg',
+			'imagick' => 'Imagick',
+			'gmagick' => 'Gmagick',
+		];
+
+		/**
+		 * Get Conversion engines.
+		 *
+		 * @since 1.8.0
+		 *
+		 * @param mixed[] $engines Conversion engines.
+		 * @return mixed[]
+		 */
+		$engines = (array) apply_filters( 'icfw_converter_engines', $existing_engines );
+
+		$engines = array_filter(
+			$engines,
+			fn( $key ) => ! empty( sanitize_key( $key ) ),
+			ARRAY_FILTER_USE_KEY
+		);
+
+		if ( empty( $engines ) ) {
+			$engines = $existing_engines;
+		}
+
+		return $engines;
 	}
 }

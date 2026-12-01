@@ -10,6 +10,8 @@
 
 namespace ImageConverterWebP\Admin;
 
+use ImageConverterWebP\Core\Converter;
+
 class Options {
 	/**
 	 * The Form.
@@ -144,13 +146,7 @@ class Options {
 						'control' => esc_attr( 'select' ),
 						'label'   => esc_attr__( 'WebP Engine', 'image-converter-webp' ),
 						'summary' => esc_html__( 'e.g. Imagick', 'image-converter-webp' ),
-						'options' => [
-							'gd'      => 'GD',
-							'cwebp'   => 'CWebP',
-							'ffmpeg'  => 'FFMPeg',
-							'imagick' => 'Imagick',
-							'gmagick' => 'Gmagick',
-						],
+						'options' => Converter::get_engines(),
 					],
 				],
 			],

@@ -22,12 +22,22 @@ use ImageConverterWebP\Services\Admin;
  * @covers \ImageConverterWebP\Admin\Options::init
  */
 class AdminTest extends WPMockTestCase {
+	const ENGINES = [
+		'gd'      => 'GD',
+		'cwebp'   => 'CWebP',
+		'ffmpeg'  => 'FFMpeg',
+		'imagick' => 'Imagick',
+		'gmagick' => 'Gmagick',
+	];
+
 	public Admin $admin;
 
 	public function setUp(): void {
 		parent::setUp();
 
 		$this->admin = new Admin();
+
+		WP_Mock::passthruFunction( 'sanitize_key' );
 	}
 
 	public function tearDown(): void {
@@ -71,6 +81,8 @@ class AdminTest extends WPMockTestCase {
 			)
 			->andReturn( null );
 
+		WP_Mock::expectFilter( 'icfw_converter_engines', self::ENGINES );
+
 		$menu = $this->admin->register_options_menu();
 
 		$this->assertNull( $menu );
@@ -81,6 +93,8 @@ class AdminTest extends WPMockTestCase {
 		$_POST = [
 			'icfw_save_settings' => true,
 		];
+
+		WP_Mock::expectFilter( 'icfw_converter_engines', self::ENGINES );
 
 		$settings = $this->admin->register_options_init();
 
@@ -108,6 +122,8 @@ class AdminTest extends WPMockTestCase {
 			->once()
 			->with( 'a8vbq3cg3sa', 'icfw_settings_action' )
 			->andReturn( false );
+
+		WP_Mock::expectFilter( 'icfw_converter_engines', self::ENGINES );
 
 		$settings = $this->admin->register_options_init();
 
@@ -169,6 +185,8 @@ class AdminTest extends WPMockTestCase {
 			]
 		);
 
+		WP_Mock::expectFilter( 'icfw_converter_engines', self::ENGINES );
+
 		$settings = $this->admin->register_options_init();
 
 		$this->assertNull( $settings );
@@ -196,6 +214,8 @@ class AdminTest extends WPMockTestCase {
 			)
 			->andReturn( null );
 
+		WP_Mock::expectFilter( 'icfw_converter_engines', self::ENGINES );
+
 		$this->admin->register_options_styles();
 
 		$this->assertConditionsMet();
@@ -217,6 +237,8 @@ class AdminTest extends WPMockTestCase {
 
 		WP_Mock::userFunction( 'get_current_screen' )
 			->andReturn( $screen );
+
+		WP_Mock::expectFilter( 'icfw_converter_engines', self::ENGINES );
 
 		$this->admin->register_options_styles();
 

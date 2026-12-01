@@ -70,6 +70,11 @@ Want to add your personal touch? All of our documentation can be found [here](ht
 
 == Changelog ==
 
+= 1.8.0 =
+* Refactor: Stop Hard-coding conversion engines.
+* Feat: Add new custom filter `icfw_converter_engines`.
+* Docs: Update README notes.
+
 = 1.7.0 =
 * Feat: Auto enable `page_load` and `upload` conversion for first time users.
 * Fix: Set the default quality to `20` when no value is explicitly set in the plugin options.

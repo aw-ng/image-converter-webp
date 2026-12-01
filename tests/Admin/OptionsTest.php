@@ -2,7 +2,7 @@
 
 namespace ImageConverterWebP\Tests\Admin;
 
-use Mockery;
+use WP_Mock;
 use ImageConverterWebP\Admin\Options;
 use Badasswp\WPMockTC\WPMockTestCase;
 
@@ -55,6 +55,19 @@ class OptionsTest extends WPMockTestCase {
 	}
 
 	public function test_get_form_fields() {
+		WP_Mock::expectFilter(
+			'icfw_converter_engines',
+			[
+				'gd'      => 'GD',
+				'cwebp'   => 'CWebP',
+				'ffmpeg'  => 'FFMpeg',
+				'imagick' => 'Imagick',
+				'gmagick' => 'Gmagick',
+			]
+		);
+
+		WP_Mock::passthruFunction( 'sanitize_key' );
+
 		$form_fields = Options::get_form_fields();
 
 		$this->assertSame(
