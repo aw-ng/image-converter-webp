@@ -295,7 +295,7 @@ class Converter {
 		);
 
 		if ( empty( $engines ) ) {
-			$engines = $existing_engines;
+			$engines = $default_engines;
 		}
 
 		return $engines;
