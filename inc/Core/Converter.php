@@ -273,7 +273,7 @@ class Converter {
 		$existing_engines = [
 			'gd'      => 'GD',
 			'cwebp'   => 'CWebP',
-			'ffmpeg'  => 'FFMpeg',
+			'ffmpeg'  => 'FFMPeg',
 			'imagick' => 'Imagick',
 			'gmagick' => 'Gmagick',
 		];
