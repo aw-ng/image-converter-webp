@@ -20,7 +20,7 @@ class ConverterTest extends TestCase {
 	const ENGINES  = [
 		'gd'      => 'GD',
 		'cwebp'   => 'CWebP',
-		'ffmpeg'  => 'FFMpeg',
+		'ffmpeg'  => 'FFMPeg',
 		'imagick' => 'Imagick',
 		'gmagick' => 'Gmagick',
 	];

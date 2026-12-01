@@ -61,7 +61,7 @@ class OptionsTest extends WPMockTestCase {
 			[
 				'gd'      => 'GD',
 				'cwebp'   => 'CWebP',
-				'ffmpeg'  => 'FFMpeg',
+				'ffmpeg'  => 'FFMPeg',
 				'imagick' => 'Imagick',
 				'gmagick' => 'Gmagick',
 			]
@@ -90,7 +90,7 @@ class OptionsTest extends WPMockTestCase {
 							'options' => [
 								'gd'      => 'GD',
 								'cwebp'   => 'CWebP',
-								'ffmpeg'  => 'FFMpeg',
+								'ffmpeg'  => 'FFMPeg',
 								'imagick' => 'Imagick',
 								'gmagick' => 'Gmagick',
 							],

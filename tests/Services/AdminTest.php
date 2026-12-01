@@ -26,7 +26,7 @@ class AdminTest extends WPMockTestCase {
 	const ENGINES = [
 		'gd'      => 'GD',
 		'cwebp'   => 'CWebP',
-		'ffmpeg'  => 'FFMpeg',
+		'ffmpeg'  => 'FFMPeg',
 		'imagick' => 'Imagick',
 		'gmagick' => 'Gmagick',
 	];
