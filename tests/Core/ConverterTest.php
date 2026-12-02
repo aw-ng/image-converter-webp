@@ -17,26 +17,31 @@ use ImageConverterWebP\Core\Converter;
  */
 class ConverterTest extends TestCase {
 	const BASE_URL = 'https://example.com/wp-content/uploads/2024/01';
-	const ENGINES  = [
-		'gd'      => 'GD',
-		'cwebp'   => 'CWebP',
-		'ffmpeg'  => 'FFMPeg',
-		'imagick' => 'Imagick',
-		'gmagick' => 'Gmagick',
-	];
 
 	public $converter;
+	public $engines;
 
 	public function setUp(): void {
 		WP_Mock::setUp();
 
 		$this->converter = new Converter();
 
-		WP_Mock::passthruFunction( 'sanitize_key' );
+		WP_Mock::userFunction( 'sanitize_key' )
+			->andReturnUsing( fn( $arg ) => is_string( $arg ) ? $arg : '' );
+
+		$this->engines = [
+			'gd'      => 'GD',
+			'cwebp'   => 'CWebP',
+			'ffmpeg'  => 'FFMPeg',
+			'imagick' => 'Imagick',
+			'gmagick' => 'Gmagick',
+		];
 	}
 
 	public function tearDown(): void {
 		WP_Mock::tearDown();
+
+		$this->engines = [];
 	}
 
 	public function test_get_options_returns_default_settings() {
@@ -66,7 +71,7 @@ class ConverterTest extends TestCase {
 				}
 			);
 
-		WP_Mock::expectFilter( 'icfw_converter_engines', self::ENGINES );
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
 
 		$options = $converter->get_options();
 
@@ -116,7 +121,7 @@ class ConverterTest extends TestCase {
 				}
 			);
 
-		WP_Mock::expectFilter( 'icfw_converter_engines', self::ENGINES );
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
 
 		$options = $converter->get_options();
 
@@ -160,7 +165,7 @@ class ConverterTest extends TestCase {
 				}
 			);
 
-		WP_Mock::expectFilter( 'icfw_converter_engines', self::ENGINES );
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
 
 		$options = $converter->get_options();
 
@@ -201,7 +206,7 @@ class ConverterTest extends TestCase {
 					return array_merge( $defaults, $args );
 				}
 			);
-		WP_Mock::expectFilter( 'icfw_converter_engines', self::ENGINES );
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
 
 		$options = $converter->get_options();
 
@@ -247,7 +252,7 @@ class ConverterTest extends TestCase {
 				}
 			);
 
-		WP_Mock::expectFilter( 'icfw_converter_engines', self::ENGINES );
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
 
 		$options = $converter->get_options();
 
@@ -288,7 +293,7 @@ class ConverterTest extends TestCase {
 				}
 			);
 
-		WP_Mock::expectFilter( 'icfw_converter_engines', self::ENGINES );
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
 
 		$options = $converter->get_options();
 
@@ -546,17 +551,41 @@ class ConverterTest extends TestCase {
 	}
 
 	public function test_get_engines_returns_listed_engines() {
-		WP_Mock::expectFilter( 'icfw_converter_engines', self::ENGINES );
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
 
-		$this->assertSame( self::ENGINES, Converter::get_engines() );
+		$this->assertSame( $this->engines, Converter::get_engines() );
 	}
 
 	public function test_get_engines_returns_listed_engines_even_after_filter_returns_empty() {
 		WP_Mock::onFilter( 'icfw_converter_engines' )
-			->with( self::ENGINES )
+			->with( $this->engines )
 			->reply( [] );
 
-		$this->assertSame( self::ENGINES, Converter::get_engines() );
+		$this->assertSame( $this->engines, Converter::get_engines() );
+	}
+
+	public function test_get_engines_returns_listed_engines_even_after_filter_returns_empty_array() {
+		WP_Mock::onFilter( 'icfw_converter_engines' )
+			->with( $this->engines )
+			->reply( [ 'obo' => [] ] );
+
+		$this->assertSame( $this->engines, Converter::get_engines() );
+	}
+
+	public function test_get_engines_returns_listed_engines_even_after_filter_returns_null() {
+		WP_Mock::onFilter( 'icfw_converter_engines' )
+			->with( $this->engines )
+			->reply( [ 'obo' => null ] );
+
+		$this->assertSame( $this->engines, Converter::get_engines() );
+	}
+
+	public function test_get_engines_returns_listed_engines_even_after_filter_returns_object() {
+		WP_Mock::onFilter( 'icfw_converter_engines' )
+			->with( $this->engines )
+			->reply( [ 'obo' => new self() ] );
+
+		$this->assertSame( $this->engines, Converter::get_engines() );
 	}
 
 	/**

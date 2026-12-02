@@ -290,8 +290,8 @@ class Converter {
 
 		$engines = array_filter(
 			$engines,
-			fn( $key ) => ! empty( sanitize_key( $key ) ),
-			ARRAY_FILTER_USE_KEY
+			fn( $key, $value ) => ! empty( sanitize_key( $key ) ) && ! empty( sanitize_key( $value ) ),
+			ARRAY_FILTER_USE_BOTH
 		);
 
 		if ( empty( $engines ) ) {
