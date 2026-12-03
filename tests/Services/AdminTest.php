@@ -38,7 +38,8 @@ class AdminTest extends WPMockTestCase {
 
 		$this->admin = new Admin();
 
-		WP_Mock::passthruFunction( 'sanitize_key' );
+		WP_Mock::userFunction( 'sanitize_key' )
+			->andReturnUsing( fn( $arg ) => is_string( $arg ) ? $arg : '' );
 	}
 
 	public function tearDown(): void {

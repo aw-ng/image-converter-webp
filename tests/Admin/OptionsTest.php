@@ -67,7 +67,8 @@ class OptionsTest extends WPMockTestCase {
 			]
 		);
 
-		WP_Mock::passthruFunction( 'sanitize_key' );
+		WP_Mock::userFunction( 'sanitize_key' )
+			->andReturnUsing( fn( $arg ) => is_string( $arg ) ? $arg : '' );
 
 		$form_fields = Options::get_form_fields();
 
