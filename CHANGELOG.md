@@ -2,7 +2,7 @@
 
 ## 1.8.0
 * Feat: Add new custom filter `icfw_converter_engines`.
-* Refactor: Stop Hard-coding conversion engines, use `Converter::get_engines` method.
+* Refactor: Stop hard-coding conversion engines, use `Converter::get_engines` method.
 * Docs: Update README notes.
 
 ## 1.7.0
