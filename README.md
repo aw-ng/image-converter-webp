@@ -66,6 +66,31 @@ public function custom_options( $options ): array {
 - options _`{array}`_ By default this will be an associative array containing key, value options of each image conversion.
 <br/>
 
+#### `icfw_converter_engines`
+
+This custom hook (filter) provides the ability to add other engines for your image conversions to WebP. For e.g. you could add another engine that WEBPConvert uses, you could do:
+
+```php
+add_filter( 'icfw_converter_engines', [ $this, 'custom_engines' ] );
+
+public function custom_engines( $engines ): array {
+  $engines = wp_parse_args(
+    [
+      'vips'   => 'VIPS',
+      'imagemagick' => 'Imagemagick',
+    ],
+    $engines
+  );
+
+  return (array) $engines;
+}
+```
+
+**Parameters**
+
+- engines _`{array}`_ By default this will be an associative array containing key, value options of each conversion engine.
+<br/>
+
 #### `icfw_convert`
 
 This custom hook (action) fires immediately after the image is converted to WebP. For e.g. you can capture errors to a custom post type of yours like so:

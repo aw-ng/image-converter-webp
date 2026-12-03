@@ -13,20 +13,35 @@ use ImageConverterWebP\Core\Converter;
  * @covers \ImageConverterWebP\Core\Converter::get_options
  * @covers \ImageConverterWebP\Core\Converter::get_image_source
  * @covers \ImageConverterWebP\Core\Converter::get_image_destination
+ * @covers \ImageConverterWebP\Core\Converter::get_engines
  */
 class ConverterTest extends TestCase {
 	const BASE_URL = 'https://example.com/wp-content/uploads/2024/01';
 
 	public $converter;
+	public $engines;
 
 	public function setUp(): void {
 		WP_Mock::setUp();
 
 		$this->converter = new Converter();
+
+		WP_Mock::userFunction( 'sanitize_key' )
+			->andReturnUsing( fn( $arg ) => is_string( $arg ) ? $arg : '' );
+
+		$this->engines = [
+			'gd'      => 'GD',
+			'cwebp'   => 'CWebP',
+			'ffmpeg'  => 'FFMPeg',
+			'imagick' => 'Imagick',
+			'gmagick' => 'Gmagick',
+		];
 	}
 
 	public function tearDown(): void {
 		WP_Mock::tearDown();
+
+		$this->engines = [];
 	}
 
 	public function test_get_options_returns_default_settings() {
@@ -55,6 +70,8 @@ class ConverterTest extends TestCase {
 					return array_merge( $defaults, $args );
 				}
 			);
+
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
 
 		$options = $converter->get_options();
 
@@ -104,6 +121,8 @@ class ConverterTest extends TestCase {
 				}
 			);
 
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
+
 		$options = $converter->get_options();
 
 		$this->assertSame(
@@ -146,6 +165,8 @@ class ConverterTest extends TestCase {
 				}
 			);
 
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
+
 		$options = $converter->get_options();
 
 		$this->assertSame(
@@ -185,6 +206,7 @@ class ConverterTest extends TestCase {
 					return array_merge( $defaults, $args );
 				}
 			);
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
 
 		$options = $converter->get_options();
 
@@ -230,6 +252,8 @@ class ConverterTest extends TestCase {
 				}
 			);
 
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
+
 		$options = $converter->get_options();
 
 		$this->assertSame(
@@ -268,6 +292,8 @@ class ConverterTest extends TestCase {
 					return array_merge( $defaults, $args );
 				}
 			);
+
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
 
 		$options = $converter->get_options();
 
@@ -522,6 +548,44 @@ class ConverterTest extends TestCase {
 		foreach ( [ 'first.jpeg', 'first.webp', 'second.jpeg', 'second.webp' ] as $file ) {
 			$this->destroy_mock_image( __DIR__ . '/' . $file );
 		}
+	}
+
+	public function test_get_engines_returns_listed_engines() {
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
+
+		$this->assertSame( $this->engines, Converter::get_engines() );
+	}
+
+	public function test_get_engines_returns_listed_engines_even_after_filter_returns_empty() {
+		WP_Mock::onFilter( 'icfw_converter_engines' )
+			->with( $this->engines )
+			->reply( [] );
+
+		$this->assertSame( $this->engines, Converter::get_engines() );
+	}
+
+	public function test_get_engines_returns_listed_engines_even_after_filter_returns_empty_array() {
+		WP_Mock::onFilter( 'icfw_converter_engines' )
+			->with( $this->engines )
+			->reply( [ 'obo' => [] ] );
+
+		$this->assertSame( $this->engines, Converter::get_engines() );
+	}
+
+	public function test_get_engines_returns_listed_engines_even_after_filter_returns_null() {
+		WP_Mock::onFilter( 'icfw_converter_engines' )
+			->with( $this->engines )
+			->reply( [ 'obo' => null ] );
+
+		$this->assertSame( $this->engines, Converter::get_engines() );
+	}
+
+	public function test_get_engines_returns_listed_engines_even_after_filter_returns_object() {
+		WP_Mock::onFilter( 'icfw_converter_engines' )
+			->with( $this->engines )
+			->reply( [ 'obo' => new self() ] );
+
+		$this->assertSame( $this->engines, Converter::get_engines() );
 	}
 
 	/**
