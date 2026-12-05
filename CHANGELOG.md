@@ -4,6 +4,8 @@
 * Feat: Add new custom filter `icfw_converter_engines`.
 * Refactor: Stop hard-coding conversion engines, use `Converter::get_engines` method.
 * Docs: Update README notes.
+* Fix: Deleting an image doesn't leave orphaned `webp` images behind.
+* Fix: Image deletion now respects the `icfw_image_abs_destination` filter.
 
 ## 1.7.0
 * Feat: Auto enable `page_load` and `upload` conversion for first time users.

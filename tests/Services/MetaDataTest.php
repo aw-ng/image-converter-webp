@@ -43,7 +43,67 @@ class MetaDataTest extends WPMockTestCase {
 			2
 		);
 
+		WP_Mock::expectFilterAdded(
+			'icfw_image_abs_destination',
+			[ $this->metadata, 'save_filtered_abs_destination' ],
+			99,
+			2
+		);
+
 		$this->metadata->register();
+
+		$this->assertConditionsMet();
+	}
+
+	public function test_save_filtered_abs_destination_returns_same_path() {
+		$rel_dest = 'https://example.com/wp-content/uploads/2026/012/sample.webp';
+		$abs_dest = '/var/www/html/wp-content/uploads/2026/12/sample.webp';
+
+		WP_Mock::userFunction( 'wp_upload_dir' )
+			->with()
+			->andReturn(
+				[
+					'basedir' => '/var/www/html/',
+					'baseurl' => 'https://example.com/',
+				]
+			);
+
+		WP_Mock::userFunction( 'attachment_url_to_postid' )
+			->with( $rel_dest )
+			->andReturn( 1 );
+
+		WP_Mock::userFunction( 'update_post_meta' )
+			->with( 1, 'icfw_abs', $abs_dest )
+			->andReturn( null );
+
+		$this->assertSame(
+			$abs_dest,
+			$this->metadata->save_filtered_abs_destination( $abs_dest, $rel_dest )
+		);
+	}
+
+	public function test_save_filtered_abs_destination_updates_post_meta() {
+		$rel_dest = 'https://example.com/wp-content/uploads/2026/012/sample.webp';
+		$abs_dest = '/var/www/html/wp-content/uploads/2026/12/sample.webp';
+
+		WP_Mock::userFunction( 'wp_upload_dir' )
+			->with()
+			->andReturn(
+				[
+					'basedir' => '/var/www/html/',
+					'baseurl' => 'https://example.com/',
+				]
+			);
+
+		WP_Mock::userFunction( 'attachment_url_to_postid' )
+			->with( $rel_dest )
+			->andReturn( 1 );
+
+		WP_Mock::userFunction( 'update_post_meta' )
+			->with( 1, 'icfw_abs', $abs_dest )
+			->andReturn( null );
+
+		$this->metadata->save_filtered_abs_destination( $abs_dest, $rel_dest );
 
 		$this->assertConditionsMet();
 	}

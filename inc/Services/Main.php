@@ -103,14 +103,13 @@ class Main extends Service implements Kernel {
 		}
 
 		// Get absolute path for main image.
-		$main_image = (string) get_attached_file( $attachment_id );
+		$webp_image = get_post_meta( $attachment_id, 'icfw_abs', true );
 
 		// Ensure image exists before proceeding.
-		if ( $main_image ) {
-			$webp_image = icfw_get_webp_path( $main_image );
+		if ( $webp_image ) {
 
 			if ( file_exists( $webp_image ) ) {
-				unlink( $webp_image );
+				wp_delete_file( $webp_image );
 
 				/**
 				 * Fires after WebP Image has been deleted.
@@ -133,14 +132,14 @@ class Main extends Service implements Kernel {
 		// Remove metadata using main image absolute path.
 		foreach ( $metadata['sizes'] ?? [] as $img ) {
 			// Get absolute path of metadata image.
-			$img_url_prefix = substr( $main_image, 0, (int) strrpos( $main_image, '/' ) );
+			$img_url_prefix = substr( $webp_image, 0, (int) strrpos( $webp_image, '/' ) );
 			$metadata_image = trailingslashit( $img_url_prefix ) . $img['file'];
 
 			// Get WebP version of metadata image.
 			$webp_metadata_image = icfw_get_webp_path( $metadata_image );
 
 			if ( file_exists( $webp_metadata_image ) ) {
-				unlink( $webp_metadata_image );
+				wp_delete_file( $webp_metadata_image );
 
 				/**
 				 * Fires after WebP Metadata Image has been deleted.
