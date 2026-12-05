@@ -13,6 +13,7 @@ use ImageConverterWebP\Services\MetaData;
  * @covers \ImageConverterWebP\Services\MetaData::register
  * @covers \ImageConverterWebP\Services\MetaData::add_webp_meta_to_attachment
  * @covers \ImageConverterWebP\Services\MetaData::add_webp_for_scaled_images
+ * @covers \ImageConverterWebP\Services\MetaData::save_filtered_abs_destination
  * @covers icfw_get_settings
  */
 class MetaDataTest extends WPMockTestCase {
