@@ -254,10 +254,6 @@ class MainTest extends TestCase {
 			->with( 1, 'icfw_abs', true )
 			->andReturn( false );
 
-		// WP_Mock::userFunction( 'wp_delete_file' )
-		//  ->with( __DIR__ . '/sample.webp' )
-		//  ->andReturn( true );
-
 		WP_Mock::userFunction( 'wp_get_attachment_metadata' )
 			->once()
 			->with( 1 )
