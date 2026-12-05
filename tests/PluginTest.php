@@ -117,6 +117,16 @@ class PluginTest extends TestCase {
 			2
 		);
 
+		WP_Mock::expectFilterAdded(
+			'icfw_image_abs_destination',
+			[
+				Service::$services['ImageConverterWebP\Services\MetaData'],
+				'save_filtered_abs_destination',
+			],
+			99,
+			2
+		);
+
 		WP_Mock::expectActionAdded(
 			'icfw_convert',
 			[
