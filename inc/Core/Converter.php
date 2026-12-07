@@ -147,8 +147,8 @@ class Converter {
 	protected function get_image_destination( string $source_url, string $abs_source ): array {
 		$image_extension = '.' . pathinfo( $source_url, PATHINFO_EXTENSION );
 
-		$image_abs_dest = str_replace( $image_extension, '.webp', $abs_source );
-		$image_rel_dest = str_replace( $image_extension, '.webp', $source_url );
+		$image_abs_dest = icfw_get_webp_path( $abs_source );
+		$image_rel_dest = icfw_get_webp_path( $source_url );
 
 		/**
 		 * Filter Image absolute destination.

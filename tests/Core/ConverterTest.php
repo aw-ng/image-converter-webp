@@ -363,6 +363,72 @@ class ConverterTest extends TestCase {
 		$this->assertConditionsMet();
 	}
 
+	public function test_get_image_destination_returns_proper_path_for_dotted_folder() {
+		$converter = Mockery::mock( Converter::class )->makePartial();
+		$converter->shouldAllowMockingProtectedMethods();
+
+		WP_Mock::expectFilter(
+			'icfw_image_abs_destination',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.webp',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.jpeg',
+			'.jpeg'
+		);
+
+		WP_Mock::expectFilter(
+			'icfw_image_rel_destination',
+			'https://example.com/wp-content/uploads/a.jpg-folder/a.webp',
+			'https://example.com/wp-content/uploads/a.jpg-folder/a.jpeg',
+			'.jpeg'
+		);
+
+		$destination = $converter->get_image_destination(
+			'https://example.com/wp-content/uploads/a.jpg-folder/a.jpeg',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.jpeg'
+		);
+
+		$this->assertSame(
+			[
+				'abs' => '/var/www/html/wp-content/uploads/a.jpg-folder/a.webp',
+				'rel' => 'https://example.com/wp-content/uploads/a.jpg-folder/a.webp',
+			],
+			$destination
+		);
+		$this->assertConditionsMet();
+	}
+
+	public function test_get_image_destination_returns_proper_path_for_uppercase_extension() {
+		$converter = Mockery::mock( Converter::class )->makePartial();
+		$converter->shouldAllowMockingProtectedMethods();
+
+		WP_Mock::expectFilter(
+			'icfw_image_abs_destination',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.webp',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.JPEG',
+			'.JPEG'
+		);
+
+		WP_Mock::expectFilter(
+			'icfw_image_rel_destination',
+			'https://example.com/wp-content/uploads/a.jpg-folder/a.webp',
+			'https://example.com/wp-content/uploads/a.jpg-folder/a.JPEG',
+			'.JPEG'
+		);
+
+		$destination = $converter->get_image_destination(
+			'https://example.com/wp-content/uploads/a.jpg-folder/a.JPEG',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.JPEG'
+		);
+
+		$this->assertSame(
+			[
+				'abs' => '/var/www/html/wp-content/uploads/a.jpg-folder/a.webp',
+				'rel' => 'https://example.com/wp-content/uploads/a.jpg-folder/a.webp',
+			],
+			$destination
+		);
+		$this->assertConditionsMet();
+	}
+
 	public function test_convert_fails_if_source_does_not_exist_and_returns_WP_error() {
 		$this->mock_paths( 'missing.jpeg' );
 
