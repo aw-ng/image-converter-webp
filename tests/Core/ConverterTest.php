@@ -14,6 +14,7 @@ use ImageConverterWebP\Core\Converter;
  * @covers \ImageConverterWebP\Core\Converter::get_image_source
  * @covers \ImageConverterWebP\Core\Converter::get_image_destination
  * @covers \ImageConverterWebP\Core\Converter::get_engines
+ * @covers icfw_get_webp_path
  */
 class ConverterTest extends TestCase {
 	const BASE_URL = 'https://example.com/wp-content/uploads/2024/01';
