@@ -24,7 +24,7 @@ class MetaData extends Service implements Kernel {
 	public function register(): void {
 		add_action( 'icfw_convert', [ $this, 'add_webp_meta_to_attachment' ], 10, 2 );
 		add_action( 'icfw_convert', [ $this, 'add_webp_for_scaled_images' ], 10, 2 );
-		add_filter( 'icfw_image_abs_destination', [ $this, 'save_filtered_abs_destination' ], 99, 2 );
+		add_filter( 'icfw_image_abs_destination', [ $this, 'save_filtered_abs_destination' ], 99, 3 );
 	}
 
 	/**
@@ -35,15 +35,16 @@ class MetaData extends Service implements Kernel {
 	 *
 	 * @since 1.8.0
 	 *
-	 * @param string $abs_dest  WebP's absolute path.
-	 * @param string $rel_dest  WebP's relative path.
+	 * @param string $abs_dest    WebP's absolute path.
+	 * @param string $abs_src     real image absolute source.
+	 * @param string $extension   Image extension.
 	 *
 	 * @return string
 	 */
-	public function save_filtered_abs_destination( $abs_dest, $rel_dest ): string {
-		$upload_dir = wp_upload_dir();
-		$img_url    = str_replace( $upload_dir['basedir'], $upload_dir['baseurl'], $rel_dest );
+	public function save_filtered_abs_destination( $abs_dest, $abs_src, $extension ): string {
+		$img_url = icfw_get_image_rel_path_from_abs_path( $abs_src );
 		update_post_meta( attachment_url_to_postid( $img_url ), 'icfw_abs', $abs_dest );
+
 		return $abs_dest;
 	}
 

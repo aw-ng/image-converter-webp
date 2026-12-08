@@ -124,7 +124,7 @@ class PluginTest extends TestCase {
 				'save_filtered_abs_destination',
 			],
 			99,
-			2
+			3
 		);
 
 		WP_Mock::expectActionAdded(
