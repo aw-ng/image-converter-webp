@@ -161,7 +161,7 @@ class Converter {
 		 *
 		 * @return string
 		 */
-		$image_abs_dest = (string) apply_filters( 'icfw_image_abs_destination', $image_abs_dest, $abs_source, $image_extension );
+		$image_abs_dest = (string) apply_filters( 'icfw_image_abs_destination', $image_abs_dest, $img_source, $image_extension );
 
 		return [
 			'abs' => $image_abs_dest,
