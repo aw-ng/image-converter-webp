@@ -28,14 +28,14 @@ class Converter {
 	 * @since 1.7.0 Accept attachment ID and source URL as arguments.
 	 *
 	 * @param int    $attachment_id Image Attachment ID.
-	 * @param string $source_url    Image URL - 'https://example.com/wp-content/uploads/2024/01/sample.png'.
+	 * @param string $image_url     Image URL - 'https://example.com/wp-content/uploads/2024/01/sample.png'.
 	 *
 	 * @return string|\WP_Error
 	 */
-	public function convert( int $attachment_id, string $source_url ) {
+	public function convert( int $attachment_id, string $image_url ) {
 		// Get image source and destination.
-		$abs_source  = $this->get_image_source( $source_url );
-		$destination = $this->get_image_destination( $source_url, $abs_source );
+		$abs_source  = $this->get_image_source( $image_url );
+		$destination = $this->get_image_destination( $image_url, $abs_source );
 		$abs_dest    = $destination['abs'];
 
 		// Set response.
@@ -120,13 +120,13 @@ class Converter {
 	 * @since 1.1.0 Moved to Converter.
 	 * @since 1.7.0 Renamed from `set_image_source` and made stateless.
 	 *
-	 * @param string $source_url Image URL.
+	 * @param string $image_url Image URL - 'https://example.com/wp-content/uploads/2024/01/sample.png'.
 	 * @return string
 	 */
-	protected function get_image_source( string $source_url ): string {
+	protected function get_image_source( string $image_url ): string {
 		$img_uploads_dir = wp_upload_dir();
 
-		return str_replace( $img_uploads_dir['baseurl'], $img_uploads_dir['basedir'], $source_url );
+		return str_replace( $img_uploads_dir['baseurl'], $img_uploads_dir['basedir'], $image_url );
 	}
 
 	/**
@@ -139,16 +139,16 @@ class Converter {
 	 * @since 1.1.0 Moved to Converter.
 	 * @since 1.7.0 Renamed from `set_image_destination` and made stateless.
 	 *
-	 * @param string $source_url Image URL.
+	 * @param string $image_url Image URL.
 	 * @param string $abs_source Image absolute path.
 	 *
 	 * @return array{abs: string, rel: string}
 	 */
-	protected function get_image_destination( string $source_url, string $abs_source ): array {
-		$image_extension = '.' . pathinfo( $source_url, PATHINFO_EXTENSION );
+	protected function get_image_destination( string $image_url, string $abs_source ): array {
+		$image_extension = '.' . pathinfo( $image_url, PATHINFO_EXTENSION );
 
 		$image_abs_dest = icfw_get_webp_path( $abs_source );
-		$image_rel_dest = icfw_get_webp_path( $source_url );
+		$image_rel_dest = icfw_get_webp_path( $image_url );
 
 		/**
 		 * Filter Image absolute destination.
@@ -174,7 +174,7 @@ class Converter {
 		 *
 		 * @return string
 		 */
-		$rel_dest = (string) apply_filters( 'icfw_image_rel_destination', $image_rel_dest, $source_url, $image_extension );
+		$rel_dest = (string) apply_filters( 'icfw_image_rel_destination', $image_rel_dest, $image_url, $image_extension );
 
 		return [
 			'abs' => $abs_dest,
