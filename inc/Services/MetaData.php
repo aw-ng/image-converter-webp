@@ -35,8 +35,8 @@ class MetaData extends Service implements Kernel {
 	 *
 	 * @since 1.8.0
 	 *
-	 * @param string $abs_dest          WebP's absolute path.
-	 * @param string $rel_dest          WebP's relative path.
+	 * @param string $abs_dest  WebP's absolute path.
+	 * @param string $rel_dest  WebP's relative path.
 	 *
 	 * @return string
 	 */
