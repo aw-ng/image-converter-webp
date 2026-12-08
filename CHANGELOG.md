@@ -4,6 +4,7 @@
 * Feat: Add new custom filter `icfw_converter_engines`.
 * Refactor: Stop hard-coding conversion engines, use `Converter::get_engines` method.
 * Refactor: Replace `str_replace` with `icfw_get_webp_path` function.
+* Chore: Remove custom filter `icfw_image_rel_destination`.
 * Docs: Update README notes.
 
 ## 1.7.0

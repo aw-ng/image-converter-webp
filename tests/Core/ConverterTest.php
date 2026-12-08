@@ -342,13 +342,6 @@ class ConverterTest extends TestCase {
 			'.jpeg'
 		);
 
-		WP_Mock::expectFilter(
-			'icfw_image_rel_destination',
-			'https://example.com/wp-content/uploads/2024/01/sample.webp',
-			'https://example.com/wp-content/uploads/2024/01/sample.jpeg',
-			'.jpeg'
-		);
-
 		$destination = $converter->get_image_destination(
 			'https://example.com/wp-content/uploads/2024/01/sample.jpeg',
 			'/var/www/html/wp-content/uploads/2024/01/sample.jpeg'
@@ -375,13 +368,6 @@ class ConverterTest extends TestCase {
 			'.jpeg'
 		);
 
-		WP_Mock::expectFilter(
-			'icfw_image_rel_destination',
-			'https://example.com/wp-content/uploads/a.jpg-folder/a.webp',
-			'https://example.com/wp-content/uploads/a.jpg-folder/a.jpeg',
-			'.jpeg'
-		);
-
 		$destination = $converter->get_image_destination(
 			'https://example.com/wp-content/uploads/a.jpg-folder/a.jpeg',
 			'/var/www/html/wp-content/uploads/a.jpg-folder/a.jpeg'
@@ -405,13 +391,6 @@ class ConverterTest extends TestCase {
 			'icfw_image_abs_destination',
 			'/var/www/html/wp-content/uploads/a.jpg-folder/a.webp',
 			'/var/www/html/wp-content/uploads/a.jpg-folder/a.JPEG',
-			'.JPEG'
-		);
-
-		WP_Mock::expectFilter(
-			'icfw_image_rel_destination',
-			'https://example.com/wp-content/uploads/a.jpg-folder/a.webp',
-			'https://example.com/wp-content/uploads/a.jpg-folder/a.JPEG',
 			'.JPEG'
 		);
 
@@ -590,13 +569,6 @@ class ConverterTest extends TestCase {
 				'.jpeg'
 			);
 
-			WP_Mock::expectFilter(
-				'icfw_image_rel_destination',
-				self::BASE_URL . "/{$name}.webp",
-				self::BASE_URL . "/{$name}.jpeg",
-				'.jpeg'
-			);
-
 			WP_Mock::userFunction( 'wp_check_filetype' )
 				->once()
 				->with( __DIR__ . "/{$name}.jpeg" )
@@ -679,13 +651,6 @@ class ConverterTest extends TestCase {
 			'icfw_image_abs_destination',
 			__DIR__ . '/' . $webp,
 			__DIR__ . '/' . $file,
-			$extension
-		);
-
-		WP_Mock::expectFilter(
-			'icfw_image_rel_destination',
-			self::BASE_URL . '/' . $webp,
-			self::BASE_URL . '/' . $file,
 			$extension
 		);
 	}
