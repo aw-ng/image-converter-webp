@@ -58,7 +58,7 @@ class MetaDataTest extends WPMockTestCase {
 	}
 
 	public function test_save_filtered_abs_destination_returns_same_path() {
-		$abs_src = '/var/www/html/wp-content/uploads/2026/12/sample.jpeg';
+		$abs_src  = '/var/www/html/wp-content/uploads/2026/12/sample.jpeg';
 		$abs_dest = '/var/www/html/wp-content/uploads/2026/12/sample.webp';
 
 		WP_Mock::userFunction( 'wp_upload_dir' )
@@ -85,7 +85,7 @@ class MetaDataTest extends WPMockTestCase {
 	}
 
 	public function test_save_filtered_abs_destination_updates_post_meta() {
-		$abs_src = '/var/www/html/wp-content/uploads/2026/12/sample.jpeg';
+		$abs_src  = '/var/www/html/wp-content/uploads/2026/12/sample.jpeg';
 		$abs_dest = '/var/www/html/wp-content/uploads/2026/12/sample.webp';
 
 		WP_Mock::userFunction( 'wp_upload_dir' )
