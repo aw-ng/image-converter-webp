@@ -28,40 +28,40 @@ class Converter {
 	 * @since 1.7.0 Accept attachment ID and source URL as arguments.
 	 *
 	 * @param int    $attachment_id Image Attachment ID.
-	 * @param string $source_url    Image URL - 'https://example.com/wp-content/uploads/2024/01/sample.png'.
+	 * @param string $img_url       Image URL - 'https://example.com/wp-content/uploads/2024/01/sample.png'.
 	 *
 	 * @return string|\WP_Error
 	 */
-	public function convert( int $attachment_id, string $source_url ) {
+	public function convert( int $attachment_id, string $img_url ) {
 		// Get image source and destination.
-		$abs_source  = $this->get_image_source( $source_url );
-		$destination = $this->get_image_destination( $source_url, $abs_source );
+		$img_source  = $this->get_image_source( $img_url );
+		$destination = $this->get_image_destination( $img_url, $img_source );
 		$abs_dest    = $destination['abs'];
 
 		// Set response.
 		$webp = $destination['rel'];
 
 		// Bail out, if source is empty.
-		if ( ! file_exists( $abs_source ) ) {
+		if ( ! file_exists( $img_source ) ) {
 			return new WP_Error(
 				'webp-img-error',
 				sprintf(
 					/* translators: Absolute path to Source Image. */
 					__( 'Error: %s does not exist.', 'image-converter-webp' ),
-					$abs_source
+					$img_source
 				)
 			);
 		}
 
 		// Bail out, if it is not an image.
-		$filetype = wp_check_filetype( $abs_source );
+		$filetype = wp_check_filetype( $img_source );
 		if ( false === strpos( (string) $filetype['type'], 'image/' ) ) {
 			return new WP_Error(
 				'webp-img-error',
 				sprintf(
 					/* translators: Absolute path to Source Image. */
 					__( 'Error: %s is not an image.', 'image-converter-webp' ),
-					$abs_source
+					$img_source
 				)
 			);
 		}
@@ -81,7 +81,7 @@ class Converter {
 
 		// Convert to WebP image.
 		try {
-			WebPConvert::convert( $abs_source, $abs_dest, $this->get_options() );
+			WebPConvert::convert( $img_source, $abs_dest, $this->get_options() );
 		} catch ( Exception $e ) {
 			$webp = new WP_Error(
 				'webp-img-error',
@@ -120,13 +120,13 @@ class Converter {
 	 * @since 1.1.0 Moved to Converter.
 	 * @since 1.7.0 Renamed from `set_image_source` and made stateless.
 	 *
-	 * @param string $source_url Image URL.
+	 * @param string $img_url Image URL - 'https://example.com/wp-content/uploads/2024/01/sample.png'.
 	 * @return string
 	 */
-	protected function get_image_source( string $source_url ): string {
+	protected function get_image_source( string $img_url ): string {
 		$img_uploads_dir = wp_upload_dir();
 
-		return str_replace( $img_uploads_dir['baseurl'], $img_uploads_dir['basedir'], $source_url );
+		return str_replace( $img_uploads_dir['baseurl'], $img_uploads_dir['basedir'], $img_url );
 	}
 
 	/**
@@ -139,16 +139,16 @@ class Converter {
 	 * @since 1.1.0 Moved to Converter.
 	 * @since 1.7.0 Renamed from `set_image_destination` and made stateless.
 	 *
-	 * @param string $source_url Image URL.
-	 * @param string $abs_source Image absolute path.
+	 * @param string $img_url    Image URL.
+	 * @param string $img_source Image absolute path.
 	 *
 	 * @return array{abs: string, rel: string}
 	 */
-	protected function get_image_destination( string $source_url, string $abs_source ): array {
-		$image_extension = '.' . pathinfo( $source_url, PATHINFO_EXTENSION );
+	protected function get_image_destination( string $img_url, string $img_source ): array {
+		$image_extension = '.' . pathinfo( $img_url, PATHINFO_EXTENSION );
 
-		$image_abs_dest = str_replace( $image_extension, '.webp', $abs_source );
-		$image_rel_dest = str_replace( $image_extension, '.webp', $source_url );
+		$image_abs_dest = icfw_get_webp_path( $img_source );
+		$image_rel_dest = icfw_get_webp_path( $img_url );
 
 		/**
 		 * Filter Image absolute destination.
@@ -161,24 +161,11 @@ class Converter {
 		 *
 		 * @return string
 		 */
-		$abs_dest = (string) apply_filters( 'icfw_image_abs_destination', $image_abs_dest, $abs_source, $image_extension );
-
-		/**
-		 * Filter Image relative destination.
-		 *
-		 * This filter provides a way for users to rename
-		 * the destination image of the webp to a preferred
-		 * file naming convention of their choice.
-		 *
-		 * @since 1.5.0
-		 *
-		 * @return string
-		 */
-		$rel_dest = (string) apply_filters( 'icfw_image_rel_destination', $image_rel_dest, $source_url, $image_extension );
+		$image_abs_dest = (string) apply_filters( 'icfw_image_abs_destination', $image_abs_dest, $img_source, $image_extension );
 
 		return [
-			'abs' => $abs_dest,
-			'rel' => $rel_dest,
+			'abs' => $image_abs_dest,
+			'rel' => $image_rel_dest,
 		];
 	}
 

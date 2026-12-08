@@ -14,6 +14,7 @@ use ImageConverterWebP\Core\Converter;
  * @covers \ImageConverterWebP\Core\Converter::get_image_source
  * @covers \ImageConverterWebP\Core\Converter::get_image_destination
  * @covers \ImageConverterWebP\Core\Converter::get_engines
+ * @covers icfw_get_webp_path
  */
 class ConverterTest extends TestCase {
 	const BASE_URL = 'https://example.com/wp-content/uploads/2024/01';
@@ -341,13 +342,6 @@ class ConverterTest extends TestCase {
 			'.jpeg'
 		);
 
-		WP_Mock::expectFilter(
-			'icfw_image_rel_destination',
-			'https://example.com/wp-content/uploads/2024/01/sample.webp',
-			'https://example.com/wp-content/uploads/2024/01/sample.jpeg',
-			'.jpeg'
-		);
-
 		$destination = $converter->get_image_destination(
 			'https://example.com/wp-content/uploads/2024/01/sample.jpeg',
 			'/var/www/html/wp-content/uploads/2024/01/sample.jpeg'
@@ -357,6 +351,58 @@ class ConverterTest extends TestCase {
 			[
 				'abs' => '/var/www/html/wp-content/uploads/2024/01/sample.webp',
 				'rel' => 'https://example.com/wp-content/uploads/2024/01/sample.webp',
+			],
+			$destination
+		);
+		$this->assertConditionsMet();
+	}
+
+	public function test_get_image_destination_returns_proper_path_for_dotted_folder() {
+		$converter = Mockery::mock( Converter::class )->makePartial();
+		$converter->shouldAllowMockingProtectedMethods();
+
+		WP_Mock::expectFilter(
+			'icfw_image_abs_destination',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.webp',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.jpeg',
+			'.jpeg'
+		);
+
+		$destination = $converter->get_image_destination(
+			'https://example.com/wp-content/uploads/a.jpg-folder/a.jpeg',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.jpeg'
+		);
+
+		$this->assertSame(
+			[
+				'abs' => '/var/www/html/wp-content/uploads/a.jpg-folder/a.webp',
+				'rel' => 'https://example.com/wp-content/uploads/a.jpg-folder/a.webp',
+			],
+			$destination
+		);
+		$this->assertConditionsMet();
+	}
+
+	public function test_get_image_destination_returns_proper_path_for_uppercase_extension() {
+		$converter = Mockery::mock( Converter::class )->makePartial();
+		$converter->shouldAllowMockingProtectedMethods();
+
+		WP_Mock::expectFilter(
+			'icfw_image_abs_destination',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.webp',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.JPEG',
+			'.JPEG'
+		);
+
+		$destination = $converter->get_image_destination(
+			'https://example.com/wp-content/uploads/a.jpg-folder/a.JPEG',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.JPEG'
+		);
+
+		$this->assertSame(
+			[
+				'abs' => '/var/www/html/wp-content/uploads/a.jpg-folder/a.webp',
+				'rel' => 'https://example.com/wp-content/uploads/a.jpg-folder/a.webp',
 			],
 			$destination
 		);
@@ -523,13 +569,6 @@ class ConverterTest extends TestCase {
 				'.jpeg'
 			);
 
-			WP_Mock::expectFilter(
-				'icfw_image_rel_destination',
-				self::BASE_URL . "/{$name}.webp",
-				self::BASE_URL . "/{$name}.jpeg",
-				'.jpeg'
-			);
-
 			WP_Mock::userFunction( 'wp_check_filetype' )
 				->once()
 				->with( __DIR__ . "/{$name}.jpeg" )
@@ -612,13 +651,6 @@ class ConverterTest extends TestCase {
 			'icfw_image_abs_destination',
 			__DIR__ . '/' . $webp,
 			__DIR__ . '/' . $file,
-			$extension
-		);
-
-		WP_Mock::expectFilter(
-			'icfw_image_rel_destination',
-			self::BASE_URL . '/' . $webp,
-			self::BASE_URL . '/' . $file,
 			$extension
 		);
 	}
