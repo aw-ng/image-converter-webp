@@ -5,6 +5,7 @@
 * Refactor: Stop hard-coding conversion engines, use `Converter::get_engines` method.
 * Refactor: Replace `str_replace` with `icfw_get_webp_path` function.
 * Docs: Update README notes.
+* Chore: Remove custom filter `icfw_image_rel_destination`.
 
 ## 1.7.0
 * Feat: Auto enable `page_load` and `upload` conversion for first time users.

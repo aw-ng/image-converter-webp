@@ -163,22 +163,9 @@ class Converter {
 		 */
 		$abs_dest = (string) apply_filters( 'icfw_image_abs_destination', $image_abs_dest, $abs_source, $image_extension );
 
-		/**
-		 * Filter Image relative destination.
-		 *
-		 * This filter provides a way for users to rename
-		 * the destination image of the webp to a preferred
-		 * file naming convention of their choice.
-		 *
-		 * @since 1.5.0
-		 *
-		 * @return string
-		 */
-		$rel_dest = (string) apply_filters( 'icfw_image_rel_destination', $image_rel_dest, $source_url, $image_extension );
-
 		return [
 			'abs' => $abs_dest,
-			'rel' => $rel_dest,
+			'rel' => $image_rel_dest,
 		];
 	}
 
