@@ -102,8 +102,7 @@ function icfw_activate_options_for_first_time_user() {
 
 
 /**
- * Get Image relative path ( https://example.com/wp-content/uploads/2026/12/obo.jpeg)
- * from absolute path (/var/www/public_html/wp-content/uploads/2026/12/obo.jpeg)
+ * Get Image relative path from absolute path.
  *
  * @since 1.8.0
  *
