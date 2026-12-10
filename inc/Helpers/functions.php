@@ -106,8 +106,7 @@ function icfw_activate_options_for_first_time_user() {
  *
  * @since 1.8.0
  *
- * @param string $abs_path
- *
+ * @param string $abs_path Absolute path of image.
  * @return string
  */
 function icfw_get_image_rel_path_from_abs_path( $abs_path ): string {
