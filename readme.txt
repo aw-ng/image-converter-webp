@@ -76,6 +76,7 @@ Want to add your personal touch? All of our documentation can be found [here](ht
 * Refactor: Stop hard-coding conversion engines, use `Converter::get_engines` method.
 * Refactor: Replace `str_replace` with `icfw_get_webp_path` function.
 * Chore: Remove custom filter `icfw_image_rel_destination`.
+* Chore: Delete `icfw_img` and `icfw_abs` post meta.
 * Docs: Update README notes.
 
 = 1.7.0 =
