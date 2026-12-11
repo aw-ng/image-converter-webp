@@ -24,7 +24,28 @@ class MetaData extends Service implements Kernel {
 	public function register(): void {
 		add_action( 'icfw_convert', [ $this, 'add_webp_meta_to_attachment' ], 10, 2 );
 		add_action( 'icfw_convert', [ $this, 'add_webp_for_scaled_images' ], 10, 2 );
+		add_action( 'icfw_delete', [ $this, 'delete_webp_meta_from_attachment' ], 10, 2 );
 		add_filter( 'icfw_image_abs_destination', [ $this, 'save_filtered_abs_destination' ], 99, 3 );
+	}
+
+	/**
+	 * Delete post meta `icfw_img` and `icfw_abs`.
+	 *
+	 * @since 1.8.0
+	 *
+	 * @param string|\WP_Error $webp          WebP's relative path.
+	 * @param int              $attachment_id Image ID.
+	 *
+	 * @return void
+	 */
+	public function delete_webp_meta_from_attachment( $webp, $attachment_id ): void {
+		// Bail out early, if \WP_Error.
+		if ( is_wp_error( $webp ) ) {
+			return;
+		}
+
+		delete_post_meta( (int) $attachment_id, 'icfw_img' );
+		delete_post_meta( (int) $attachment_id, 'icfw_abs' );
 	}
 
 	/**

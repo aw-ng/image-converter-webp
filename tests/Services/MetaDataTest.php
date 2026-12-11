@@ -45,6 +45,13 @@ class MetaDataTest extends WPMockTestCase {
 			2
 		);
 
+		WP_Mock::expectActionAdded(
+			'icfw_delete',
+			[ $this->metadata, 'delete_webp_meta_from_attachment' ],
+			10,
+			2
+		);
+
 		WP_Mock::expectFilterAdded(
 			'icfw_image_abs_destination',
 			[ $this->metadata, 'save_filtered_abs_destination' ],
@@ -53,6 +60,29 @@ class MetaDataTest extends WPMockTestCase {
 		);
 
 		$this->metadata->register();
+
+		$this->assertConditionsMet();
+	}
+
+	public function test_delete_webp_meta_from_attachment_bails_out_if_wp_error() {
+		$wp_error = Mockery::mock( \WP_Error::class )->makePartial();
+		$wp_error->shouldAllowMockingProtectedMethods();
+
+		$this->metadata->delete_webp_meta_from_attachment( $wp_error, 1 );
+
+		$this->assertConditionsMet();
+	}
+
+	public function test_delete_webp_meta_from_attachment_deletes_post_meta() {
+		WP_Mock::userFunction( 'delete_post_meta' )
+			->with( 1, 'icfw_img' )
+			->andReturn( true );
+
+		WP_Mock::userFunction( 'delete_post_meta' )
+			->with( 1, 'icfw_abs' )
+			->andReturn( true );
+
+		$this->metadata->delete_webp_meta_from_attachment( 'https://example.com/wp-content/uploads/2026/12/obo.webp', 1 );
 
 		$this->assertConditionsMet();
 	}
