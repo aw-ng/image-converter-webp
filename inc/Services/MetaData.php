@@ -30,8 +30,8 @@ class MetaData extends Service implements Kernel {
 	/**
 	 * Save filtered value of the image's absolute destination path.
 	 *
-	 * This is responsible for saving the absolute path after `icfw_image_abs_destination`
-	 * has been applied.
+	 * This is responsible for saving the absolute path after
+	 * `icfw_image_abs_destination` has been applied.
 	 *
 	 * @since 1.8.0
 	 *
