@@ -15,6 +15,7 @@ use ImageConverterWebP\Core\Converter;
  * @covers \ImageConverterWebP\Core\Converter::get_image_destination
  * @covers \ImageConverterWebP\Core\Converter::get_engines
  * @covers icfw_get_webp_path
+ * @covers icfw_get_image_rel_path_from_abs_path
  */
 class ConverterTest extends TestCase {
 	const BASE_URL = 'https://example.com/wp-content/uploads/2024/01';
@@ -342,6 +343,15 @@ class ConverterTest extends TestCase {
 			'.jpeg'
 		);
 
+		WP_Mock::userFunction( 'wp_upload_dir' )
+			->with()
+			->andReturn(
+				[
+					'basedir' => '/var/www/html/',
+					'baseurl' => 'https://example.com/',
+				]
+			);
+
 		$destination = $converter->get_image_destination(
 			'https://example.com/wp-content/uploads/2024/01/sample.jpeg',
 			'/var/www/html/wp-content/uploads/2024/01/sample.jpeg'
@@ -368,6 +378,15 @@ class ConverterTest extends TestCase {
 			'.jpeg'
 		);
 
+		WP_Mock::userFunction( 'wp_upload_dir' )
+			->with()
+			->andReturn(
+				[
+					'basedir' => '/var/www/html/',
+					'baseurl' => 'https://example.com/',
+				]
+			);
+
 		$destination = $converter->get_image_destination(
 			'https://example.com/wp-content/uploads/a.jpg-folder/a.jpeg',
 			'/var/www/html/wp-content/uploads/a.jpg-folder/a.jpeg'
@@ -393,6 +412,15 @@ class ConverterTest extends TestCase {
 			'/var/www/html/wp-content/uploads/a.jpg-folder/a.JPEG',
 			'.JPEG'
 		);
+
+		WP_Mock::userFunction( 'wp_upload_dir' )
+			->with()
+			->andReturn(
+				[
+					'basedir' => '/var/www/html/',
+					'baseurl' => 'https://example.com/',
+				]
+			);
 
 		$destination = $converter->get_image_destination(
 			'https://example.com/wp-content/uploads/a.jpg-folder/a.JPEG',
@@ -553,7 +581,7 @@ class ConverterTest extends TestCase {
 		$this->create_mock_image( __DIR__ . '/second.webp' );
 
 		WP_Mock::userFunction( 'wp_upload_dir' )
-			->twice()
+			->times( 4 )
 			->andReturn(
 				[
 					'baseurl' => self::BASE_URL,
@@ -639,7 +667,7 @@ class ConverterTest extends TestCase {
 		$webp      = str_replace( $extension, '.webp', $file );
 
 		WP_Mock::userFunction( 'wp_upload_dir' )
-			->once()
+			->twice()
 			->andReturn(
 				[
 					'baseurl' => self::BASE_URL,

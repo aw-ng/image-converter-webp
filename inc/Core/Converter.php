@@ -148,7 +148,6 @@ class Converter {
 		$image_extension = '.' . pathinfo( $img_url, PATHINFO_EXTENSION );
 
 		$image_abs_dest = icfw_get_webp_path( $img_source );
-		$image_rel_dest = icfw_get_webp_path( $img_url );
 
 		/**
 		 * Filter Image absolute destination.
@@ -162,6 +161,8 @@ class Converter {
 		 * @return string
 		 */
 		$image_abs_dest = (string) apply_filters( 'icfw_image_abs_destination', $image_abs_dest, $img_source, $image_extension );
+
+		$image_rel_dest = icfw_get_image_rel_path_from_abs_path( $image_abs_dest );
 
 		return [
 			'abs' => $image_abs_dest,

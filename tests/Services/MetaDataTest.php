@@ -13,7 +13,9 @@ use ImageConverterWebP\Services\MetaData;
  * @covers \ImageConverterWebP\Services\MetaData::register
  * @covers \ImageConverterWebP\Services\MetaData::add_webp_meta_to_attachment
  * @covers \ImageConverterWebP\Services\MetaData::add_webp_for_scaled_images
+ * @covers \ImageConverterWebP\Services\MetaData::save_filtered_abs_destination
  * @covers icfw_get_settings
+ * @covers icfw_get_image_rel_path_from_abs_path
  */
 class MetaDataTest extends WPMockTestCase {
 	public MetaData $metadata;
@@ -43,7 +45,67 @@ class MetaDataTest extends WPMockTestCase {
 			2
 		);
 
+		WP_Mock::expectFilterAdded(
+			'icfw_image_abs_destination',
+			[ $this->metadata, 'save_filtered_abs_destination' ],
+			99,
+			3
+		);
+
 		$this->metadata->register();
+
+		$this->assertConditionsMet();
+	}
+
+	public function test_save_filtered_abs_destination_returns_same_path() {
+		$abs_src  = '/var/www/html/wp-content/uploads/2026/12/sample.jpeg';
+		$abs_dest = '/var/www/html/wp-content/uploads/2026/12/sample.webp';
+
+		WP_Mock::userFunction( 'wp_upload_dir' )
+			->with()
+			->andReturn(
+				[
+					'basedir' => '/var/www/html/',
+					'baseurl' => 'https://example.com/',
+				]
+			);
+
+		WP_Mock::userFunction( 'attachment_url_to_postid' )
+			->with( 'https://example.com/wp-content/uploads/2026/12/sample.jpeg' )
+			->andReturn( 1 );
+
+		WP_Mock::userFunction( 'update_post_meta' )
+			->with( 1, 'icfw_abs', $abs_dest )
+			->andReturn( null );
+
+		$this->assertSame(
+			$abs_dest,
+			$this->metadata->save_filtered_abs_destination( $abs_dest, $abs_src, '.jpeg' )
+		);
+	}
+
+	public function test_save_filtered_abs_destination_updates_post_meta() {
+		$abs_src  = '/var/www/html/wp-content/uploads/2026/12/sample.jpeg';
+		$abs_dest = '/var/www/html/wp-content/uploads/2026/12/sample.webp';
+
+		WP_Mock::userFunction( 'wp_upload_dir' )
+			->with()
+			->andReturn(
+				[
+					'basedir' => '/var/www/html/',
+					'baseurl' => 'https://example.com/',
+				]
+			);
+
+		WP_Mock::userFunction( 'attachment_url_to_postid' )
+			->with( 'https://example.com/wp-content/uploads/2026/12/sample.jpeg' )
+			->andReturn( 1 );
+
+		WP_Mock::userFunction( 'update_post_meta' )
+			->with( 1, 'icfw_abs', $abs_dest )
+			->andReturn( null );
+
+		$this->metadata->save_filtered_abs_destination( $abs_dest, $abs_src, 'jpeg' );
 
 		$this->assertConditionsMet();
 	}

@@ -2,6 +2,7 @@
 
 ## 1.8.0
 * Feat: Add new custom filter `icfw_converter_engines`.
+* Fix: Image deletion now removes orphaned webp images correctly.
 * Refactor: Stop hard-coding conversion engines, use `Converter::get_engines` method.
 * Refactor: Replace `str_replace` with `icfw_get_webp_path` function.
 * Chore: Remove custom filter `icfw_image_rel_destination`.

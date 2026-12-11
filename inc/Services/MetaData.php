@@ -24,6 +24,28 @@ class MetaData extends Service implements Kernel {
 	public function register(): void {
 		add_action( 'icfw_convert', [ $this, 'add_webp_meta_to_attachment' ], 10, 2 );
 		add_action( 'icfw_convert', [ $this, 'add_webp_for_scaled_images' ], 10, 2 );
+		add_filter( 'icfw_image_abs_destination', [ $this, 'save_filtered_abs_destination' ], 99, 3 );
+	}
+
+	/**
+	 * Save filtered value of the image's absolute destination path.
+	 *
+	 * This is responsible for saving the absolute path after
+	 * `icfw_image_abs_destination` has been applied.
+	 *
+	 * @since 1.8.0
+	 *
+	 * @param string $abs_dest    WebP's absolute path.
+	 * @param string $abs_src     real image absolute source.
+	 * @param string $extension   Image extension.
+	 *
+	 * @return string
+	 */
+	public function save_filtered_abs_destination( $abs_dest, $abs_src, $extension ): string {
+		$img_url = icfw_get_image_rel_path_from_abs_path( $abs_src );
+		update_post_meta( attachment_url_to_postid( $img_url ), 'icfw_abs', $abs_dest );
+
+		return $abs_dest;
 	}
 
 	/**
