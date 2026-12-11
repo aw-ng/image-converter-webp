@@ -14,6 +14,7 @@ use ImageConverterWebP\Services\MetaData;
  * @covers \ImageConverterWebP\Services\MetaData::add_webp_meta_to_attachment
  * @covers \ImageConverterWebP\Services\MetaData::add_webp_for_scaled_images
  * @covers \ImageConverterWebP\Services\MetaData::save_filtered_abs_destination
+ * @covers \ImageConverterWebP\Services\MetaData::delete_webp_meta_from_attachment
  * @covers icfw_get_settings
  * @covers icfw_get_image_rel_path_from_abs_path
  */
