@@ -100,7 +100,6 @@ function icfw_activate_options_for_first_time_user() {
 	flush_rewrite_rules();
 }
 
-
 /**
  * Get Image relative path from absolute path.
  *
