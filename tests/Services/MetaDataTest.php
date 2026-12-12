@@ -65,16 +65,21 @@ class MetaDataTest extends WPMockTestCase {
 		$this->assertConditionsMet();
 	}
 
-	public function test_delete_webp_meta_from_attachment_bails_out_if_wp_error() {
-		$wp_error = Mockery::mock( \WP_Error::class )->makePartial();
-		$wp_error->shouldAllowMockingProtectedMethods();
+	public function test_delete_webp_meta_from_attachment_bails_out_if_not_an_attachment_post_type() {
+		WP_Mock::userFunction( 'get_post_type' )
+			->with( 1 )
+			->andReturn( 'post' );
 
-		$this->metadata->delete_webp_meta_from_attachment( $wp_error, 1 );
+		$this->metadata->delete_webp_meta_from_attachment( 'https://example.com/wp-content/uploads/2026/12/obo.webp', 1 );
 
 		$this->assertConditionsMet();
 	}
 
 	public function test_delete_webp_meta_from_attachment_deletes_post_meta() {
+		WP_Mock::userFunction( 'get_post_type' )
+			->with( 1 )
+			->andReturn( 'attachment' );
+
 		WP_Mock::userFunction( 'delete_post_meta' )
 			->with( 1, 'icfw_img' )
 			->andReturn( true );

@@ -33,14 +33,14 @@ class MetaData extends Service implements Kernel {
 	 *
 	 * @since 1.8.0
 	 *
-	 * @param string|\WP_Error $webp          WebP's relative path.
+	 * @param string|\WP_Error $webp          WebP's absolute path.
 	 * @param int              $attachment_id Image ID.
 	 *
 	 * @return void
 	 */
 	public function delete_webp_meta_from_attachment( $webp, $attachment_id ): void {
 		// Bail out early, if not an attachment post type.
-		if ( 'attachment' !== get_post_type( $attachment_id ) {
+		if ( 'attachment' !== get_post_type( $attachment_id ) ) {
 			return;
 		}
 
