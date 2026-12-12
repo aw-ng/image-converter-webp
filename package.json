@@ -15,7 +15,11 @@
     "lint:php:fix": "composer run lint:fix",
     "ci": "yarn test:php && yarn lint:php",
     "wp-env": "wp-env",
-    "bash": "wp-env run cli bash"
+    "bash": "wp-env run cli bash",
+    "e2e:setup": "composer install && yarn --cwd e2e install && cd e2e && npx playwright install chromium",
+    "e2e:start": "yarn --cwd e2e env:start",
+    "e2e:stop": "yarn --cwd e2e env:stop",
+    "e2e": "yarn --cwd e2e test"
   },
   "devDependencies": {
     "@wordpress/env": "^10.20.0"
