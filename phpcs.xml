@@ -16,4 +16,6 @@
 
 	<exclude-pattern>/vendor/</exclude-pattern>
 	<exclude-pattern>/languages/</exclude-pattern>
+	<exclude-pattern>/node_modules/</exclude-pattern>
+	<exclude-pattern>/e2e/artifacts/</exclude-pattern>
 </ruleset>

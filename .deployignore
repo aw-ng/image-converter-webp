@@ -37,3 +37,4 @@ vendor/rosell-dk/webp-convert/src/Convert/Converters/Binaries/cwebp-110-windows-
 vendor/rosell-dk/webp-convert/src/Convert/Converters/Binaries/cwebp-110-mac-10_15
 vendor/rosell-dk/webp-convert/src/Convert/Converters/Binaries/cwebp-120-linux-x86-64
 vendor/rosell-dk/webp-convert/src/Convert/Converters/Binaries/cwebp-120-windows-x64.exe
+e2e
