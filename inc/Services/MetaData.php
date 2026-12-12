@@ -39,8 +39,8 @@ class MetaData extends Service implements Kernel {
 	 * @return void
 	 */
 	public function delete_webp_meta_from_attachment( $webp, $attachment_id ): void {
-		// Bail out early, if \WP_Error.
-		if ( is_wp_error( $webp ) ) {
+		// Bail out early, if not an attachment post type.
+		if ( 'attachment' !== get_post_type( $attachment_id ) {
 			return;
 		}
 
