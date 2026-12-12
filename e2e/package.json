@@ -1,0 +1,25 @@
+{
+  "name": "image-converter-webp-e2e",
+  "private": true,
+  "description": "End-to-end tests for the Image Converter for WebP plugin.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "env:destroy": "wp-env destroy",
+    "env:cli": "wp-env run cli",
+    "fixtures": "node ./bin/generate-fixtures.mjs",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report artifacts/report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.0.0",
+    "@wordpress/e2e-test-utils-playwright": "^3.4.0",
+    "@wordpress/env": "^12.3.0",
+    "typescript": "^5.9.0"
+  }
+}
