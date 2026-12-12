@@ -118,8 +118,8 @@ class Main extends Service implements Kernel {
 				 * @since 1.0.2
 				 * @since 1.1.1 Rename hook to use `icfw` prefix.
 				 *
-				 * @param string $webp_image    Absolute path to WebP image.
-				 * @param int    $attachment_id Image ID.
+				 * @param string $webp_abs_image Absolute path to WebP image.
+				 * @param int    $attachment_id  Image ID.
 				 *
 				 * @return void
 				 */
