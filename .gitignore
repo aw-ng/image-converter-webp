@@ -15,6 +15,7 @@ yarn.lock
 /dist/*
 .phpunit.cache
 .idea/
+e2e/node_modules/*
 
 # Ignore Coveralls #
 ####################
