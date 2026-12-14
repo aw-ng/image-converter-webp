@@ -166,15 +166,18 @@ class MetaDataTest extends WPMockTestCase {
 			'logs' => true,
 		];
 
-		WP_Mock::userFunction( 'get_post_meta' )
-			->once()
-			->with( 1, 'icfw_img', true )
-			->andReturn( '' );
-
 		WP_Mock::userFunction( 'update_post_meta' )
 			->once()
 			->with( 1, 'icfw_img', 'https://example.com/wp-content/uploads/2024/01/sample.webp' )
 			->andReturn( null );
+
+		$this->metadata->add_webp_meta_to_attachment( $webp, 1 );
+
+		$this->assertConditionsMet();
+	}
+
+	public function test_add_webp_meta_to_attachment_does_not_updates_post_meta_for_scaled_images() {
+		$webp = 'https://example.com/wp-content/uploads/2024/01/sample-150x150.webp';
 
 		$this->metadata->add_webp_meta_to_attachment( $webp, 1 );
 
