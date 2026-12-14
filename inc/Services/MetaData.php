@@ -89,7 +89,7 @@ class MetaData extends Service implements Kernel {
 		}
 
 		// Save only if WebP image is not scaled.
-		if ( ! preg_match( '/\-\d{3,4}x\d{3,4}.webp$/', $webp ) ) {
+		if ( ! preg_match( '/\-\d{3,4}x\d{3,4}\.webp$/', $webp ) ) {
 			update_post_meta( $attachment_id, 'icfw_img', $webp );
 		}
 	}
