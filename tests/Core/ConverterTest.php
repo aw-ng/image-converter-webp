@@ -13,20 +13,37 @@ use ImageConverterWebP\Core\Converter;
  * @covers \ImageConverterWebP\Core\Converter::get_options
  * @covers \ImageConverterWebP\Core\Converter::get_image_source
  * @covers \ImageConverterWebP\Core\Converter::get_image_destination
+ * @covers \ImageConverterWebP\Core\Converter::get_engines
+ * @covers icfw_get_webp_path
+ * @covers icfw_get_image_rel_path_from_abs_path
  */
 class ConverterTest extends TestCase {
 	const BASE_URL = 'https://example.com/wp-content/uploads/2024/01';
 
 	public $converter;
+	public $engines;
 
 	public function setUp(): void {
 		WP_Mock::setUp();
 
 		$this->converter = new Converter();
+
+		WP_Mock::userFunction( 'sanitize_key' )
+			->andReturnUsing( fn( $arg ) => is_string( $arg ) ? $arg : '' );
+
+		$this->engines = [
+			'gd'      => 'GD',
+			'cwebp'   => 'CWebP',
+			'ffmpeg'  => 'FFMPeg',
+			'imagick' => 'Imagick',
+			'gmagick' => 'Gmagick',
+		];
 	}
 
 	public function tearDown(): void {
 		WP_Mock::tearDown();
+
+		$this->engines = [];
 	}
 
 	public function test_get_options_returns_default_settings() {
@@ -55,6 +72,8 @@ class ConverterTest extends TestCase {
 					return array_merge( $defaults, $args );
 				}
 			);
+
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
 
 		$options = $converter->get_options();
 
@@ -104,6 +123,8 @@ class ConverterTest extends TestCase {
 				}
 			);
 
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
+
 		$options = $converter->get_options();
 
 		$this->assertSame(
@@ -146,6 +167,8 @@ class ConverterTest extends TestCase {
 				}
 			);
 
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
+
 		$options = $converter->get_options();
 
 		$this->assertSame(
@@ -185,6 +208,7 @@ class ConverterTest extends TestCase {
 					return array_merge( $defaults, $args );
 				}
 			);
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
 
 		$options = $converter->get_options();
 
@@ -230,6 +254,8 @@ class ConverterTest extends TestCase {
 				}
 			);
 
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
+
 		$options = $converter->get_options();
 
 		$this->assertSame(
@@ -268,6 +294,8 @@ class ConverterTest extends TestCase {
 					return array_merge( $defaults, $args );
 				}
 			);
+
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
 
 		$options = $converter->get_options();
 
@@ -315,12 +343,14 @@ class ConverterTest extends TestCase {
 			'.jpeg'
 		);
 
-		WP_Mock::expectFilter(
-			'icfw_image_rel_destination',
-			'https://example.com/wp-content/uploads/2024/01/sample.webp',
-			'https://example.com/wp-content/uploads/2024/01/sample.jpeg',
-			'.jpeg'
-		);
+		WP_Mock::userFunction( 'wp_upload_dir' )
+			->with()
+			->andReturn(
+				[
+					'basedir' => '/var/www/html/',
+					'baseurl' => 'https://example.com/',
+				]
+			);
 
 		$destination = $converter->get_image_destination(
 			'https://example.com/wp-content/uploads/2024/01/sample.jpeg',
@@ -331,6 +361,76 @@ class ConverterTest extends TestCase {
 			[
 				'abs' => '/var/www/html/wp-content/uploads/2024/01/sample.webp',
 				'rel' => 'https://example.com/wp-content/uploads/2024/01/sample.webp',
+			],
+			$destination
+		);
+		$this->assertConditionsMet();
+	}
+
+	public function test_get_image_destination_returns_proper_path_for_dotted_folder() {
+		$converter = Mockery::mock( Converter::class )->makePartial();
+		$converter->shouldAllowMockingProtectedMethods();
+
+		WP_Mock::expectFilter(
+			'icfw_image_abs_destination',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.webp',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.jpeg',
+			'.jpeg'
+		);
+
+		WP_Mock::userFunction( 'wp_upload_dir' )
+			->with()
+			->andReturn(
+				[
+					'basedir' => '/var/www/html/',
+					'baseurl' => 'https://example.com/',
+				]
+			);
+
+		$destination = $converter->get_image_destination(
+			'https://example.com/wp-content/uploads/a.jpg-folder/a.jpeg',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.jpeg'
+		);
+
+		$this->assertSame(
+			[
+				'abs' => '/var/www/html/wp-content/uploads/a.jpg-folder/a.webp',
+				'rel' => 'https://example.com/wp-content/uploads/a.jpg-folder/a.webp',
+			],
+			$destination
+		);
+		$this->assertConditionsMet();
+	}
+
+	public function test_get_image_destination_returns_proper_path_for_uppercase_extension() {
+		$converter = Mockery::mock( Converter::class )->makePartial();
+		$converter->shouldAllowMockingProtectedMethods();
+
+		WP_Mock::expectFilter(
+			'icfw_image_abs_destination',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.webp',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.JPEG',
+			'.JPEG'
+		);
+
+		WP_Mock::userFunction( 'wp_upload_dir' )
+			->with()
+			->andReturn(
+				[
+					'basedir' => '/var/www/html/',
+					'baseurl' => 'https://example.com/',
+				]
+			);
+
+		$destination = $converter->get_image_destination(
+			'https://example.com/wp-content/uploads/a.jpg-folder/a.JPEG',
+			'/var/www/html/wp-content/uploads/a.jpg-folder/a.JPEG'
+		);
+
+		$this->assertSame(
+			[
+				'abs' => '/var/www/html/wp-content/uploads/a.jpg-folder/a.webp',
+				'rel' => 'https://example.com/wp-content/uploads/a.jpg-folder/a.webp',
 			],
 			$destination
 		);
@@ -481,7 +581,7 @@ class ConverterTest extends TestCase {
 		$this->create_mock_image( __DIR__ . '/second.webp' );
 
 		WP_Mock::userFunction( 'wp_upload_dir' )
-			->twice()
+			->times( 4 )
 			->andReturn(
 				[
 					'baseurl' => self::BASE_URL,
@@ -494,13 +594,6 @@ class ConverterTest extends TestCase {
 				'icfw_image_abs_destination',
 				__DIR__ . "/{$name}.webp",
 				__DIR__ . "/{$name}.jpeg",
-				'.jpeg'
-			);
-
-			WP_Mock::expectFilter(
-				'icfw_image_rel_destination',
-				self::BASE_URL . "/{$name}.webp",
-				self::BASE_URL . "/{$name}.jpeg",
 				'.jpeg'
 			);
 
@@ -524,6 +617,44 @@ class ConverterTest extends TestCase {
 		}
 	}
 
+	public function test_get_engines_returns_listed_engines() {
+		WP_Mock::expectFilter( 'icfw_converter_engines', $this->engines );
+
+		$this->assertSame( $this->engines, Converter::get_engines() );
+	}
+
+	public function test_get_engines_returns_listed_engines_even_after_filter_returns_empty() {
+		WP_Mock::onFilter( 'icfw_converter_engines' )
+			->with( $this->engines )
+			->reply( [] );
+
+		$this->assertSame( $this->engines, Converter::get_engines() );
+	}
+
+	public function test_get_engines_returns_listed_engines_even_after_filter_returns_empty_array() {
+		WP_Mock::onFilter( 'icfw_converter_engines' )
+			->with( $this->engines )
+			->reply( [ 'obo' => [] ] );
+
+		$this->assertSame( $this->engines, Converter::get_engines() );
+	}
+
+	public function test_get_engines_returns_listed_engines_even_after_filter_returns_null() {
+		WP_Mock::onFilter( 'icfw_converter_engines' )
+			->with( $this->engines )
+			->reply( [ 'obo' => null ] );
+
+		$this->assertSame( $this->engines, Converter::get_engines() );
+	}
+
+	public function test_get_engines_returns_listed_engines_even_after_filter_returns_object() {
+		WP_Mock::onFilter( 'icfw_converter_engines' )
+			->with( $this->engines )
+			->reply( [ 'obo' => new self() ] );
+
+		$this->assertSame( $this->engines, Converter::get_engines() );
+	}
+
 	/**
 	 * Map the uploads URL onto this test directory and expect
 	 * the destination filters for the given file.
@@ -536,7 +667,7 @@ class ConverterTest extends TestCase {
 		$webp      = str_replace( $extension, '.webp', $file );
 
 		WP_Mock::userFunction( 'wp_upload_dir' )
-			->once()
+			->twice()
 			->andReturn(
 				[
 					'baseurl' => self::BASE_URL,
@@ -548,13 +679,6 @@ class ConverterTest extends TestCase {
 			'icfw_image_abs_destination',
 			__DIR__ . '/' . $webp,
 			__DIR__ . '/' . $file,
-			$extension
-		);
-
-		WP_Mock::expectFilter(
-			'icfw_image_rel_destination',
-			self::BASE_URL . '/' . $webp,
-			self::BASE_URL . '/' . $file,
 			$extension
 		);
 	}

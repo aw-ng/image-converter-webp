@@ -118,6 +118,26 @@ class PluginTest extends TestCase {
 		);
 
 		WP_Mock::expectActionAdded(
+			'icfw_delete',
+			[
+				Service::$services['ImageConverterWebP\Services\MetaData'],
+				'delete_webp_meta_from_attachment',
+			],
+			10,
+			2
+		);
+
+		WP_Mock::expectFilterAdded(
+			'icfw_image_abs_destination',
+			[
+				Service::$services['ImageConverterWebP\Services\MetaData'],
+				'save_filtered_abs_destination',
+			],
+			99,
+			3
+		);
+
+		WP_Mock::expectActionAdded(
 			'icfw_convert',
 			[
 				Service::$services['ImageConverterWebP\Services\Logger'],

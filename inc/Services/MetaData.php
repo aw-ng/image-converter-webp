@@ -24,6 +24,49 @@ class MetaData extends Service implements Kernel {
 	public function register(): void {
 		add_action( 'icfw_convert', [ $this, 'add_webp_meta_to_attachment' ], 10, 2 );
 		add_action( 'icfw_convert', [ $this, 'add_webp_for_scaled_images' ], 10, 2 );
+		add_action( 'icfw_delete', [ $this, 'delete_webp_meta_from_attachment' ], 10, 2 );
+		add_filter( 'icfw_image_abs_destination', [ $this, 'save_filtered_abs_destination' ], 99, 3 );
+	}
+
+	/**
+	 * Delete post meta `icfw_img` and `icfw_abs`.
+	 *
+	 * @since 1.8.0
+	 *
+	 * @param string|\WP_Error $webp          WebP's absolute path.
+	 * @param int              $attachment_id Image ID.
+	 *
+	 * @return void
+	 */
+	public function delete_webp_meta_from_attachment( $webp, $attachment_id ): void {
+		// Bail out early, if not an attachment post type.
+		if ( 'attachment' !== get_post_type( $attachment_id ) ) {
+			return;
+		}
+
+		delete_post_meta( (int) $attachment_id, 'icfw_img' );
+		delete_post_meta( (int) $attachment_id, 'icfw_abs' );
+	}
+
+	/**
+	 * Save filtered value of the image's absolute destination path.
+	 *
+	 * This is responsible for saving the absolute path after
+	 * `icfw_image_abs_destination` has been applied.
+	 *
+	 * @since 1.8.0
+	 *
+	 * @param string $abs_dest    WebP's absolute path.
+	 * @param string $abs_src     real image absolute source.
+	 * @param string $extension   Image extension.
+	 *
+	 * @return string
+	 */
+	public function save_filtered_abs_destination( $abs_dest, $abs_src, $extension ): string {
+		$img_url = icfw_get_image_rel_path_from_abs_path( $abs_src );
+		update_post_meta( attachment_url_to_postid( $img_url ), 'icfw_abs', $abs_dest );
+
+		return $abs_dest;
 	}
 
 	/**

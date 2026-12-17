@@ -99,3 +99,17 @@ function icfw_activate_options_for_first_time_user() {
 	update_option( 'icfw', $options );
 	flush_rewrite_rules();
 }
+
+/**
+ * Get Image relative path from absolute path.
+ *
+ * @since 1.8.0
+ *
+ * @param string $abs_path Absolute path of image.
+ * @return string
+ */
+function icfw_get_image_rel_path_from_abs_path( $abs_path ): string {
+	$upload_dir = wp_upload_dir();
+
+	return str_replace( $upload_dir['basedir'], $upload_dir['baseurl'], $abs_path );
+}

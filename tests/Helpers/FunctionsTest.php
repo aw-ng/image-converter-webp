@@ -12,6 +12,7 @@ require_once __DIR__ . '/../../inc/Helpers/functions.php';
  * @covers icfw_get_abs_image
  * @covers icfw_get_webp_path
  * @covers icfw_activate_options_for_first_time_user
+ * @covers icfw_get_image_rel_path_from_abs_path
  */
 class FunctionsTest extends TestCase {
 	public function test_icfw_get_settings() {
@@ -201,6 +202,23 @@ class FunctionsTest extends TestCase {
 		icfw_activate_options_for_first_time_user();
 
 		$this->assertConditionsMet();
+	}
+
+	public function test_icfw_get_image_rel_path_from_abs_path_returns_relative_path() {
+		$abs_path = '/var/www/html/wp-content/uploads/2026/12/sample.jpeg';
+		WP_Mock::userFunction( 'wp_upload_dir' )
+			->with()
+			->andReturn(
+				[
+					'basedir' => '/var/www/html/',
+					'baseurl' => 'https://example.com/',
+				]
+			);
+
+		$this->assertSame(
+			'https://example.com/wp-content/uploads/2026/12/sample.jpeg',
+			icfw_get_image_rel_path_from_abs_path( $abs_path )
+		);
 	}
 
 	public function create_mock_image( $image_file_name ) {
